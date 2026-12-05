@@ -1,8 +1,8 @@
 # Pagespool
 
-Seven open-source document engines behind one API key: Docling, MarkItDown, WeasyPrint, veraPDF, Gotenberg, OCRmyPDF, EPUBCheck.
+Hosted MarkItDown: Word, PowerPoint, Excel, HTML and PDF text to Markdown, by API or MCP. Also WeasyPrint, Gotenberg, veraPDF and EPUBCheck as free tools.
 
-Pagespool hosts seven open-source document engines under their own names: Docling, MarkItDown, WeasyPrint, veraPDF, Gotenberg, OCRmyPDF and EPUBCheck. Each engine has its own REST API, MCP server and web tool, and one API key works for all seven. Docling, veraPDF and Gotenberg answer on their own routes, so their clients work with a new base URL. The servers are in Germany.
+Pagespool hosts MarkItDown, the open-source converter from documents to Markdown. It takes Word, PowerPoint, Excel and HTML files and the text of PDFs, through a REST API, an MCP server and web tools. Four more open-source engines are hosted beside it as free tools: WeasyPrint for HTML to PDF, Gotenberg for Office files and HTML to PDF, veraPDF for PDF/A and PDF/UA checks, and EPUBCheck for EPUB checks. Each engine has its own REST API and MCP server, and one API key works for all five.
 
 A Dify tool plugin for the [Pagespool API](https://pagespool.com).
 
@@ -23,8 +23,6 @@ Add the tools to a workflow, chatflow or agent. File inputs take a Dify file; JS
 | Get job | `GET /v1/jobs/{job_id}` | Get one queued job by ID |
 | List jobs | `GET /v1/jobs` | List your queued jobs, newest first |
 | Epubcheck check | `POST /v1/epubcheck/check` | Check an EPUB file with EPUBCheck |
-| Ocrmypdf submit | `POST /v1/ocrmypdf/jobs` | OCR a scanned PDF or image, 2 credits per page |
-| Ocrmypdf get result | `GET /v1/ocrmypdf/jobs/{job_id}/result` | Download the searchable PDF of an OCR job |
 | Gotenberg chromium convert HTML | `POST /v1/gotenberg/forms/chromium/convert/html` | Convert an HTML file to PDF with Chromium |
 | Gotenberg chromium convert URL | `POST /v1/gotenberg/forms/chromium/convert/url` | Convert a web page to PDF with Chromium |
 | Gotenberg chromium convert markdown | `POST /v1/gotenberg/forms/chromium/convert/markdown` | Convert Markdown files to PDF with Chromium |
@@ -91,12 +89,6 @@ Add the tools to a workflow, chatflow or agent. File inputs take a Dify file; JS
 | Verapdf get profile | `GET /v1/verapdf/api/profiles/{profile_id}` | Get one veraPDF validation profile |
 | Weasyprint render | `POST /v1/weasyprint/render` | Render an HTML document to a PDF |
 | Markitdown convert | `POST /v1/markitdown/convert` | Convert a document to Markdown with MarkItDown |
-| Docling convert file | `POST /v1/docling/v1/convert/file` | Convert an uploaded document, waiting up to 50 s (1 credit per PDF page, 10 per other file) |
-| Docling convert file async | `POST /v1/docling/v1/convert/file/async` | Queue an uploaded document for conversion (1 credit per PDF page, 10 per other file) |
-| Docling convert source | `POST /v1/docling/v1/convert/source` | Convert a document from a URL or base64, waiting up to 50 s (1 credit per PDF page, 10 per other file) |
-| Docling convert source async | `POST /v1/docling/v1/convert/source/async` | Queue a document from a URL or base64 for conversion (1 credit per PDF page, 10 per other file) |
-| Docling status poll | `GET /v1/docling/v1/status/poll/{task_id}` | Check a conversion |
-| Docling result | `GET /v1/docling/v1/result/{task_id}` | Download a conversion's result |
 
 ## Connection
 

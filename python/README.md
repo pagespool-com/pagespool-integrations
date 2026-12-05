@@ -1,6 +1,6 @@
 # Pagespool — Python SDK
 
-Seven open-source document engines behind one API key: Docling, MarkItDown, WeasyPrint, veraPDF, Gotenberg, OCRmyPDF, EPUBCheck.
+Hosted MarkItDown: Word, PowerPoint, Excel, HTML and PDF text to Markdown, by API or MCP. Also WeasyPrint, Gotenberg, veraPDF and EPUBCheck as free tools.
 
 ```sh
 pip install pagespool
@@ -25,12 +25,6 @@ print(get_me.sync(client=client))
 
 Every operation is a module with `sync`, `sync_detailed`, `asyncio` and `asyncio_detailed`; file fields take a `pagespool.types.File(payload=..., file_name=..., mime_type=...)`.
 
-`ocrmypdf_submit` queues a job: poll `get_job` until its `status` is `succeeded` or `failed`, then fetch `ocrmypdf_get_result`.
-
-`docling_convert_file_async` queues a job: poll `docling_status_poll` until its `status` is `succeeded` or `failed`, then fetch `docling_result`.
-
-`docling_convert_source_async` queues a job: poll `docling_status_poll` until its `status` is `succeeded` or `failed`, then fetch `docling_result`.
-
 ## Operations
 
 | Operation | Module | What it does |
@@ -39,8 +33,6 @@ Every operation is a module with `sync`, `sync_detailed`, `asyncio` and `asyncio
 | `GET /v1/jobs/{job_id}` | `pagespool.api.jobs.get_job` | Get one queued job by ID |
 | `GET /v1/jobs` | `pagespool.api.jobs.list_jobs` | List your queued jobs, newest first |
 | `POST /v1/epubcheck/check` | `pagespool.api.epubcheck.epubcheck_check` | Check an EPUB file with EPUBCheck |
-| `POST /v1/ocrmypdf/jobs` | `pagespool.api.ocrmypdf.ocrmypdf_submit` | OCR a scanned PDF or image, 2 credits per page |
-| `GET /v1/ocrmypdf/jobs/{job_id}/result` | `pagespool.api.ocrmypdf.ocrmypdf_get_result` | Download the searchable PDF of an OCR job |
 | `POST /v1/gotenberg/forms/chromium/convert/html` | `pagespool.api.gotenberg.gotenberg_chromium_convert_html` | Convert an HTML file to PDF with Chromium |
 | `POST /v1/gotenberg/forms/chromium/convert/url` | `pagespool.api.gotenberg.gotenberg_chromium_convert_url` | Convert a web page to PDF with Chromium |
 | `POST /v1/gotenberg/forms/chromium/convert/markdown` | `pagespool.api.gotenberg.gotenberg_chromium_convert_markdown` | Convert Markdown files to PDF with Chromium |
@@ -107,11 +99,5 @@ Every operation is a module with `sync`, `sync_detailed`, `asyncio` and `asyncio
 | `GET /v1/verapdf/api/profiles/{profile_id}` | `pagespool.api.verapdf.verapdf_get_profile` | Get one veraPDF validation profile |
 | `POST /v1/weasyprint/render` | `pagespool.api.weasyprint.weasyprint_render` | Render an HTML document to a PDF |
 | `POST /v1/markitdown/convert` | `pagespool.api.markitdown.markitdown_convert` | Convert a document to Markdown with MarkItDown |
-| `POST /v1/docling/v1/convert/file` | `pagespool.api.docling.docling_convert_file` | Convert an uploaded document, waiting up to 50 s (1 credit per PDF page, 10 per other file) |
-| `POST /v1/docling/v1/convert/file/async` | `pagespool.api.docling.docling_convert_file_async` | Queue an uploaded document for conversion (1 credit per PDF page, 10 per other file) |
-| `POST /v1/docling/v1/convert/source` | `pagespool.api.docling.docling_convert_source` | Convert a document from a URL or base64, waiting up to 50 s (1 credit per PDF page, 10 per other file) |
-| `POST /v1/docling/v1/convert/source/async` | `pagespool.api.docling.docling_convert_source_async` | Queue a document from a URL or base64 for conversion (1 credit per PDF page, 10 per other file) |
-| `GET /v1/docling/v1/status/poll/{task_id}` | `pagespool.api.docling.docling_status_poll` | Check a conversion |
-| `GET /v1/docling/v1/result/{task_id}` | `pagespool.api.docling.docling_result` | Download a conversion's result |
 
 Generated with openapi-python-client from [`openapi.sdk.json`](../openapi.sdk.json). API reference: https://pagespool.com/docs · Support: https://pagespool.com/support

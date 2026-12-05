@@ -33,8 +33,8 @@ parameters:
     label:
       en_US: "PDF variant"
     human_description:
-      en_US: "Write the PDF as PDF/A-2b or PDF/A-3b, for archiving. Paid plans only: without one, the call gets 403 `feature_not_available` with an `upgrade_url`. Leave it out for a regular PDF."
-    llm_description: "Write the PDF as PDF/A-2b or PDF/A-3b, for archiving. Paid plans only: without one, the call gets 403 `feature_not_available` with an `upgrade_url`. Leave it out for a regular PDF."
+      en_US: "Write the PDF as PDF/A-2b or PDF/A-3b, for archiving. Leave it out for a regular PDF."
+    llm_description: "Write the PDF as PDF/A-2b or PDF/A-3b, for archiving. Leave it out for a regular PDF."
     form: "llm"
     options:
       - value: "pdf/a-2b"

@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: "Check a PDF against PDF/A-1a."
-  llm: "Check a PDF against PDF/A-1a. Validates one PDF against PDF/A-1a with veraPDF and returns veraPDF's report, the same report veraPDF REST returns for `POST /api/validate/1a`. The PDF is multipart form field `file`, at most 25 MB; a check runs at most 50 seconds. `Accept` picks the format: `application/xml`, `text/html`, or JSON for anything else. The verdict is `report.jobs[0].validationResult[0].compliant`. A failed call costs no credits."
+  llm: "Check a PDF against PDF/A-1a. Validates one PDF against PDF/A-1a with veraPDF and returns veraPDF's report, the same report veraPDF REST returns for `POST /api/validate/1a`. The PDF is multipart form field `file`, at most 25 MB; a check runs at most 50 seconds. `Accept` picks the format: `application/xml`, `text/html`, or JSON for anything else. The verdict is `report.jobs[0].validationResult[0].compliant`. Each account has a few free veraPDF checks a day, shared by every profile. After them, a call gets 429 (`daily_limit`) until the free checks come back. A failed check counts as one of them."
 parameters:
   - name: "file"
     type: "file"

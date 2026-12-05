@@ -11,7 +11,7 @@ BASE_URL = 'https://api.pagespool.com'
 AUTH_HEADER = 'X-API-Key'
 CREDENTIAL = 'x_api_key'
 KEY_URL = 'https://pagespool.com/go/dify?to=/app/api-keys'
-USER_AGENT = 'pagespool-dify/1.0.7'
+USER_AGENT = 'pagespool-dify/2.0.0'
 TIMEOUT = 240
 TITLE = 'Pagespool'
 FORM_FIELDS = 'form_fields'

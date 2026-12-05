@@ -4,7 +4,7 @@ identity:
   label:
     en_US: "Pagespool"
   description:
-    en_US: "Seven open-source document engines behind one API key: Docling, MarkItDown, WeasyPrint, veraPDF, Gotenberg, OCRmyPDF, EPUBCheck."
+    en_US: "Hosted MarkItDown: Word, PowerPoint, Excel, HTML and PDF text to Markdown, by API or MCP. Also WeasyPrint, Gotenberg, veraPDF and EPUBCheck as free tools."
   icon: "icon.svg"
   tags:
     - "productivity"
@@ -25,8 +25,6 @@ tools:
   - "tools/get_job.yaml"
   - "tools/list_jobs.yaml"
   - "tools/epubcheck_check.yaml"
-  - "tools/ocrmypdf_submit.yaml"
-  - "tools/ocrmypdf_get_result.yaml"
   - "tools/gotenberg_chromium_convert_html.yaml"
   - "tools/gotenberg_chromium_convert_url.yaml"
   - "tools/gotenberg_chromium_convert_markdown.yaml"
@@ -93,12 +91,6 @@ tools:
   - "tools/verapdf_get_profile.yaml"
   - "tools/weasyprint_render.yaml"
   - "tools/markitdown_convert.yaml"
-  - "tools/docling_convert_file.yaml"
-  - "tools/docling_convert_file_async.yaml"
-  - "tools/docling_convert_source.yaml"
-  - "tools/docling_convert_source_async.yaml"
-  - "tools/docling_status_poll.yaml"
-  - "tools/docling_result.yaml"
 extra:
   python:
     source: "provider/pagespool.py"

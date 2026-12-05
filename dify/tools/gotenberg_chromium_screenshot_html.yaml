@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: "Screenshot an HTML file with Chromium."
-  llm: "Screenshot an HTML file with Chromium. Gotenberg's `POST /forms/chromium/screenshot/html`, unchanged: send the form its documentation describes (https://gotenberg.dev/docs/chromium/screenshot-html) and get its output back. Up to 26 MiB and 55 seconds per request. Webhooks and `downloadFrom` are not supported. A rejected or failed call costs no credits."
+  llm: "Screenshot an HTML file with Chromium. Gotenberg's `POST /forms/chromium/screenshot/html`, unchanged: send the form its documentation describes (https://gotenberg.dev/docs/chromium/screenshot-html) and get its output back. Up to 26 MiB and 55 seconds per request. Webhooks and `downloadFrom` are not supported. Each account has a few free requests a day. After them, a request gets 429 (`daily_limit`) until the free requests come back. A failed request counts as one of them."
 parameters:
   - name: "files"
     type: "files"

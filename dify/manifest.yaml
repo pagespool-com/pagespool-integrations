@@ -1,11 +1,11 @@
-version: "1.0.7"
+version: "2.0.0"
 type: "plugin"
 author: "podshalocef"
 name: "pagespool"
 label:
   en_US: "Pagespool"
 description:
-  en_US: "Seven open-source document engines behind one API key: Docling, MarkItDown, WeasyPrint, veraPDF, Gotenberg, OCRmyPDF, EPUBCheck."
+  en_US: "Hosted MarkItDown: Word, PowerPoint, Excel, HTML and PDF text to Markdown, by API or MCP. Also WeasyPrint, Gotenberg, veraPDF and EPUBCheck as free tools."
 icon: "icon.svg"
 resource:
   memory: 268435456
