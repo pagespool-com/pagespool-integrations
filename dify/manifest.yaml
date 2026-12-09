@@ -1,11 +1,11 @@
-version: "2.0.0"
+version: "2.0.1"
 type: "plugin"
 author: "podshalocef"
 name: "pagespool"
 label:
   en_US: "Pagespool"
 description:
-  en_US: "Hosted MarkItDown: Word, PowerPoint, Excel, HTML and PDF text to Markdown, by API or MCP. Also WeasyPrint, Gotenberg, veraPDF and EPUBCheck as free tools."
+  en_US: "Hosted MarkItDown: Word, PowerPoint, Excel, HTML and PDF text to Markdown, by API or MCP. Free: WeasyPrint, Gotenberg, veraPDF, EPUBCheck, Docling, OCRmyPDF."
 icon: "icon.svg"
 resource:
   memory: 268435456

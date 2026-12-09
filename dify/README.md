@@ -1,8 +1,8 @@
 # Pagespool
 
-Hosted MarkItDown: Word, PowerPoint, Excel, HTML and PDF text to Markdown, by API or MCP. Also WeasyPrint, Gotenberg, veraPDF and EPUBCheck as free tools.
+Hosted MarkItDown: Word, PowerPoint, Excel, HTML and PDF text to Markdown, by API or MCP. Free: WeasyPrint, Gotenberg, veraPDF, EPUBCheck, Docling, OCRmyPDF.
 
-Pagespool hosts MarkItDown, the open-source converter from documents to Markdown. It takes Word, PowerPoint, Excel and HTML files and the text of PDFs, through a REST API, an MCP server and web tools. Four more open-source engines are hosted beside it as free tools: WeasyPrint for HTML to PDF, Gotenberg for Office files and HTML to PDF, veraPDF for PDF/A and PDF/UA checks, and EPUBCheck for EPUB checks. Each engine has its own REST API and MCP server, and one API key works for all five.
+Pagespool hosts MarkItDown, the open-source converter from documents to Markdown. It takes Word, PowerPoint, Excel and HTML files and the text of PDFs, through a REST API, an MCP server and web tools. Six more open-source engines are hosted beside it as free tools: WeasyPrint for HTML to PDF, Gotenberg for Office files and HTML to PDF, veraPDF for PDF/A and PDF/UA checks, EPUBCheck for EPUB checks, Docling for PDF, Office files and images to Markdown and JSON with OCR, and OCRmyPDF for searchable PDFs from scans. Each engine has its own REST API and MCP server, and one API key works for all seven.
 
 A Dify tool plugin for the [Pagespool API](https://pagespool.com).
 
@@ -22,6 +22,14 @@ Add the tools to a workflow, chatflow or agent. File inputs take a Dify file; JS
 | Get me | `GET /v1/me` | Your plan, remaining requests, and remaining credits |
 | Get job | `GET /v1/jobs/{job_id}` | Get one queued job by ID |
 | List jobs | `GET /v1/jobs` | List your queued jobs, newest first |
+| Ocrmypdf submit | `POST /v1/ocrmypdf/jobs` | OCR a scanned PDF or image |
+| Ocrmypdf get result | `GET /v1/ocrmypdf/jobs/{job_id}/result` | Download the searchable PDF of an OCR job |
+| Docling convert file | `POST /v1/docling/v1/convert/file` | Convert an uploaded document, waiting up to 50 s |
+| Docling convert file async | `POST /v1/docling/v1/convert/file/async` | Queue an uploaded document for conversion |
+| Docling convert source | `POST /v1/docling/v1/convert/source` | Convert a document from a URL or base64, waiting up to 50 s |
+| Docling convert source async | `POST /v1/docling/v1/convert/source/async` | Queue a document from a URL or base64 for conversion |
+| Docling status poll | `GET /v1/docling/v1/status/poll/{task_id}` | Check a conversion |
+| Docling result | `GET /v1/docling/v1/result/{task_id}` | Download a conversion's result |
 | Epubcheck check | `POST /v1/epubcheck/check` | Check an EPUB file with EPUBCheck |
 | Gotenberg chromium convert HTML | `POST /v1/gotenberg/forms/chromium/convert/html` | Convert an HTML file to PDF with Chromium |
 | Gotenberg chromium convert URL | `POST /v1/gotenberg/forms/chromium/convert/url` | Convert a web page to PDF with Chromium |
